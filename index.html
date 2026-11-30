@@ -3,25 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>સિમ્યુલેટર હબ — વન-ટચ ડેશબોર્ડ</title>
+  <title>મિકેનિક ડીઝલ સિમ્યુલેટર હબ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Pacifico&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg-app: #eef2f7;
+      --bg-app: #e9eff7;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --text-main: #0f172a;
+      --text-main: #0b192c;
       --text-muted: #475569;
-      --primary: #0f4c81;
-      --primary-dark: #09355c;
-      --primary-light: #e6f0fa;
-      --test-accent: #0d6e6e;
-      --test-light: #e6f4f4;
-      --border: #e2e8f0;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 24px rgba(15, 76, 129, 0.14);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+
+      /* Attractive Modern Theme: Midnight Navy + Cyan + Royal Blue + Amber/Teal */
+      --hero-start: #07192f;
+      --hero-mid: #0e3561;
+      --hero-end: #0d5c8c;
+      --cyan-glow: #38bdf8;
+      --gold-accent: #fbbf24;
+
+      --sim-grad-start: #0f4c81;
+      --sim-grad-end: #0284c7;
+      --sim-soft: #e0f2fe;
+      --sim-text: #0369a1;
+
+      --test-grad-start: #0f766e;
+      --test-grad-end: #0d9488;
+      --test-soft: #ccfbf1;
+      --test-text: #0f766e;
+
+      --border: #dbe4ef;
+      --shadow-card: 0 6px 20px rgba(11, 25, 44, 0.06);
+      --shadow-hero: 0 14px 32px rgba(7, 25, 47, 0.22);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
     }
 
     *, *::before, *::after {
@@ -35,73 +53,135 @@
       max-width: 100%;
       overflow-x: hidden;
       background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(251, 191, 36, 0.12), transparent 34%);
       color: var(--text-main);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Gujarati", sans-serif;
-      line-height: 1.55;
+      font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.58;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      padding: 12px 12px 28px;
+      padding: 12px 12px 32px;
     }
 
-    .app-shell {
+    .app-wrap {
       width: 100%;
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       overflow-x: hidden;
     }
 
-    /* App-style Hero Header */
-    .app-header {
-      background: linear-gradient(135deg, #0b3c66 0%, #0f4c81 55%, #196fb8 100%);
+    /* Top App Banner */
+    .hero-panel {
+      background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 58%, var(--hero-end) 100%);
       color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow-hero);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .app-badge {
-      display: inline-flex;
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      right: -45px;
+      top: -45px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Creator Credit at Top */
+    .top-credit-bar {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .credit-prefix {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      color: var(--cyan-glow);
+      letter-spacing: 0.2px;
+    }
+
+    .creator-name-styled {
+      font-family: "Pacifico", cursive;
+      font-size: 1.06rem;
+      color: var(--gold-accent);
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      padding-right: 2px;
+    }
+
+    .creator-role-styled {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      color: #f1f5f9;
+      font-size: 0.86rem;
     }
 
-    .app-header h1 {
-      font-size: clamp(1.35rem, 5vw, 1.95rem);
+    .hero-title {
+      font-size: clamp(1.38rem, 5.2vw, 2.05rem);
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.24;
+      color: #ffffff;
       margin-bottom: 10px;
       overflow-wrap: anywhere;
     }
 
-    .app-desc {
+    .hero-desc {
       font-size: 0.95rem;
-      line-height: 1.62;
-      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 10px;
       overflow-wrap: anywhere;
     }
 
-    /* Sticky/Clean Search Bar */
-    .search-box {
+    .hero-update-note {
+      background: rgba(251, 191, 36, 0.14);
+      border-left: 3.5px solid var(--gold-accent);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: #fef9c3;
+      overflow-wrap: anywhere;
+    }
+
+    /* Search Bar */
+    .search-wrap {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 4px;
+      border-radius: var(--radius-lg);
+      padding: 4px 12px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
+      gap: 8px;
+    }
+
+    .search-icon {
+      font-size: 1rem;
+      color: var(--sim-grad-end);
+      flex-shrink: 0;
     }
 
     .search-input {
@@ -111,8 +191,8 @@
       outline: none;
       background: transparent;
       color: var(--text-main);
-      font-size: 0.98rem;
-      padding: 11px 14px;
+      font-size: 0.96rem;
+      padding: 11px 4px;
       font-family: inherit;
     }
 
@@ -120,8 +200,8 @@
       color: #64748b;
     }
 
-    /* Cards Grid */
-    .cards-grid {
+    /* Grid Layout */
+    .hub-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
@@ -133,165 +213,165 @@
         padding: 20px 18px 36px;
       }
 
-      .app-header {
-        padding: 26px 24px;
-        margin-bottom: 18px;
+      .hero-panel {
+        padding: 24px 24px 26px;
+        margin-bottom: 16px;
       }
 
-      .cards-grid {
+      .hub-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
       }
     }
 
     @media (min-width: 920px) {
-      .cards-grid {
+      .hub-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    .sim-card {
+    /* App Cards */
+    .hub-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-top: 4px solid var(--sim-grad-end);
+      border-radius: var(--radius-lg);
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
       min-width: 0;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .sim-card:active {
+    .hub-card.is-test-card {
+      border-top-color: var(--test-grad-end);
+    }
+
+    .hub-card:active {
       transform: scale(0.99);
     }
 
     @media (hover: hover) {
-      .sim-card:hover {
+      .hub-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
-        border-color: #cbd5e1;
+        box-shadow: 0 12px 26px rgba(11, 25, 44, 0.11);
       }
     }
 
-    .card-top {
+    .card-content {
       min-width: 0;
     }
 
-    .item-tag {
+    .badge {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
-      background: var(--primary-light);
-      color: var(--primary);
+      background: var(--sim-soft);
+      color: var(--sim-text);
     }
 
-    .item-tag.is-test {
-      background: var(--test-light);
-      color: var(--test-accent);
+    .badge.is-test {
+      background: var(--test-soft);
+      color: var(--test-text);
     }
 
-    .sim-title {
+    .card-title {
+      font-family: "Space Grotesk", "Noto Sans Gujarati", sans-serif;
       font-size: 1.08rem;
       font-weight: 700;
-      color: var(--text-main);
       line-height: 1.35;
+      color: var(--text-main);
       margin-bottom: 6px;
       overflow-wrap: anywhere;
     }
 
-    .sim-desc {
-      font-size: 0.91rem;
+    .card-desc {
+      font-size: 0.9rem;
+      line-height: 1.52;
       color: var(--text-muted);
-      line-height: 1.5;
       overflow-wrap: anywhere;
     }
 
-    .action-btn {
+    .open-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       width: 100%;
       min-height: 46px;
       padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--primary);
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--sim-grad-start), var(--sim-grad-end));
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       text-align: center;
-      transition: background-color 0.18s ease;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      transition: filter 0.16s ease, transform 0.12s ease;
     }
 
-    .action-btn:hover,
-    .action-btn:focus-visible {
-      background: var(--primary-dark);
+    .open-btn.is-test-btn {
+      background: linear-gradient(135deg, var(--test-grad-start), var(--test-grad-end));
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
 
-    .action-btn.is-test-btn {
-      background: var(--test-accent);
+    .open-btn:hover,
+    .open-btn:focus-visible {
+      filter: brightness(1.06);
     }
 
-    .action-btn.is-test-btn:hover,
-    .action-btn.is-test-btn:focus-visible {
-      background: #085252;
+    .open-btn:active {
+      transform: scale(0.98);
     }
 
-    .empty-box {
+    .empty-state {
       display: none;
       background: var(--surface);
-      border: 1px dashed #cbd5e1;
-      border-radius: var(--radius-md);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
       padding: 28px 16px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-top: 8px;
     }
 
-    /* Footer with Creator Credit */
-    .app-footer {
+    .bottom-note {
       margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
       text-align: center;
-      box-shadow: var(--shadow-sm);
-      overflow-wrap: anywhere;
-    }
-
-    .creator-line {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .sub-footer {
       font-size: 0.82rem;
       color: var(--text-muted);
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="app-badge">ONE-TOUCH SIMULATOR HUB</div>
-      <h1>તાલીમ સિમ્યુલેટર હબ</h1>
-      <p class="app-desc">
+  <div class="app-wrap">
+    <header class="hero-panel">
+      <div class="top-credit-bar">
+        <span class="credit-prefix">Created by –</span>
+        <span class="creator-name-styled">Yuvrajsinh Kosamia,</span>
+        <span class="creator-role-styled">ITI Ankleshwar, SI Mechanic Diesel</span>
+      </div>
+
+      <h1 class="hero-title">મિકેનિક ડીઝલ સિમ્યુલેટર હબ</h1>
+
+      <p class="hero-desc">
         આ સિમ્યુલેટર હબમાં આપેલા વિવિધ સિમ્યુલેટર્સની મદદથી તમે દરેક વિષયને સરળતાથી સમજી શકશો અને તમારા કન્સેપ્ટ ક્લિયર કરી શકશો. અહીં આપેલી ટેસ્ટ લિંક દ્વારા તમે ઓનલાઇન ટેસ્ટ આપી શકો છો અને ગમે તેટલી વખત પ્રેક્ટિસ કરી શકો છો.
+      </p>
+
+      <p class="hero-update-note">
+        સિલેબસની સાથે સાથે જેમ ટોપિક આગળ વધે તેમ સમયે સમયે નવા સિમ્યુલેટર્સ પણ એડ કરવામાં આવશે, તેથી તાલીમાર્થીઓએ આ હબ નિયમિત જોતું રહેવું.
       </p>
     </header>
 
-    <div class="search-box">
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
       <input
         type="search"
         id="searchInput"
@@ -301,15 +381,14 @@
       />
     </div>
 
-    <main id="cardsGrid" class="cards-grid"></main>
+    <main id="hubGrid" class="hub-grid"></main>
 
-    <div id="emptyBox" class="empty-box">
+    <div id="emptyState" class="empty-state">
       તમારી શોધ મુજબ કોઈ સિમ્યુલેટર કે ટેસ્ટ મળ્યો નથી.
     </div>
 
-    <footer class="app-footer">
-      <p class="creator-line">Simulator Hub Created by Yuvrajsinh Kosamia, ITI Ankleshwar, SI Mechanic Diesel</p>
-      <p class="sub-footer">કોઈપણ વિષય ખોલવા માટે બટન પર એક ટચ કરો</p>
+    <footer class="bottom-note">
+      મિકેનિક ડીઝલ સિમ્યુલેટર હબ • વન-ટચ મોબાઈલ એક્સેસ
     </footer>
   </div>
 
@@ -365,32 +444,32 @@
       }
     ];
 
-    const cardsGrid = document.getElementById("cardsGrid");
+    const hubGrid = document.getElementById("hubGrid");
     const searchInput = document.getElementById("searchInput");
-    const emptyBox = document.getElementById("emptyBox");
+    const emptyState = document.getElementById("emptyState");
 
-    function renderCards(list) {
-      cardsGrid.innerHTML = "";
+    function renderItems(list) {
+      hubGrid.innerHTML = "";
 
       if (list.length === 0) {
-        emptyBox.style.display = "block";
+        emptyState.style.display = "block";
         return;
       }
 
-      emptyBox.style.display = "none";
+      emptyState.style.display = "none";
 
       list.forEach((item) => {
         const isTest = item.type === "test";
-        const article = document.createElement("article");
-        article.className = "sim-card";
-        article.innerHTML = `
-          <div class="card-top">
-            <span class="item-tag ${isTest ? "is-test" : ""}">${item.badge}</span>
-            <h2 class="sim-title">${item.title}</h2>
-            <p class="sim-desc">${item.description}</p>
+        const card = document.createElement("article");
+        card.className = `hub-card ${isTest ? "is-test-card" : ""}`;
+        card.innerHTML = `
+          <div class="card-content">
+            <span class="badge ${isTest ? "is-test" : ""}">${item.badge}</span>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-desc">${item.description}</p>
           </div>
           <a
-            class="action-btn ${isTest ? "is-test-btn" : ""}"
+            class="open-btn ${isTest ? "is-test-btn" : ""}"
             href="${item.url}"
             target="_blank"
             rel="noopener noreferrer"
@@ -398,7 +477,7 @@
             ${item.btnText}
           </a>
         `;
-        cardsGrid.appendChild(article);
+        hubGrid.appendChild(card);
       });
     }
 
@@ -410,10 +489,10 @@
           item.description.toLowerCase().includes(q) ||
           item.badge.toLowerCase().includes(q)
       );
-      renderCards(filtered);
+      renderItems(filtered);
     });
 
-    renderCards(items);
+    renderItems(items);
   </script>
 </body>
 </html>
