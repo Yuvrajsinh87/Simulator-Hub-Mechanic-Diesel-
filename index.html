@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>સિમ્યુલેટર હબ — વન-ટચ ડેશબોર્ડ</title>
+  <style>
+    :root {
+      --bg-app: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #09355c;
+      --primary-light: #e6f0fa;
+      --test-accent: #0d6e6e;
+      --test-light: #e6f4f4;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 24px rgba(15, 76, 129, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Gujarati", sans-serif;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      padding: 12px 12px 28px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    /* App-style Hero Header */
+    .app-header {
+      background: linear-gradient(135deg, #0b3c66 0%, #0f4c81 55%, #196fb8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.35rem, 5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .app-desc {
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.95);
+      overflow-wrap: anywhere;
+    }
+
+    /* Sticky/Clean Search Bar */
+    .search-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      padding: 11px 14px;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 20px 18px 36px;
+      }
+
+      .app-header {
+        padding: 26px 24px;
+        margin-bottom: 18px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sim-card:active {
+      transform: scale(0.99);
+    }
+
+    @media (hover: hover) {
+      .sim-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+        border-color: #cbd5e1;
+      }
+    }
+
+    .card-top {
+      min-width: 0;
+    }
+
+    .item-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .item-tag.is-test {
+      background: var(--test-light);
+      color: var(--test-accent);
+    }
+
+    .sim-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .sim-desc {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.18s ease;
+    }
+
+    .action-btn:hover,
+    .action-btn:focus-visible {
+      background: var(--primary-dark);
+    }
+
+    .action-btn.is-test-btn {
+      background: var(--test-accent);
+    }
+
+    .action-btn.is-test-btn:hover,
+    .action-btn.is-test-btn:focus-visible {
+      background: #085252;
+    }
+
+    .empty-box {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    /* Footer with Creator Credit */
+    .app-footer {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      overflow-wrap: anywhere;
+    }
+
+    .creator-line {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .sub-footer {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-badge">ONE-TOUCH SIMULATOR HUB</div>
+      <h1>તાલીમ સિમ્યુલેટર હબ</h1>
+      <p class="app-desc">
+        આ સિમ્યુલેટર હબમાં આપેલા વિવિધ સિમ્યુલેટર્સની મદદથી તમે દરેક વિષયને સરળતાથી સમજી શકશો અને તમારા કન્સેપ્ટ ક્લિયર કરી શકશો. અહીં આપેલી ટેસ્ટ લિંક દ્વારા તમે ઓનલાઇન ટેસ્ટ આપી શકો છો અને ગમે તેટલી વખત પ્રેક્ટિસ કરી શકો છો.
+      </p>
+    </header>
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="સિમ્યુલેટર અથવા ટેસ્ટ શોધો..."
+        aria-label="સિમ્યુલેટર અથવા ટેસ્ટ શોધો"
+      />
+    </div>
+
+    <main id="cardsGrid" class="cards-grid"></main>
+
+    <div id="emptyBox" class="empty-box">
+      તમારી શોધ મુજબ કોઈ સિમ્યુલેટર કે ટેસ્ટ મળ્યો નથી.
+    </div>
+
+    <footer class="app-footer">
+      <p class="creator-line">Simulator Hub Created by Yuvrajsinh Kosamia, ITI Ankleshwar, SI Mechanic Diesel</p>
+      <p class="sub-footer">કોઈપણ વિષય ખોલવા માટે બટન પર એક ટચ કરો</p>
+    </footer>
+  </div>
+
+  <script>
+    const items = [
+      {
+        type: "sim",
+        badge: "સિમ્યુલેટર ૧",
+        title: "Outside Micrometer Simulator",
+        description: "આઉટસાઇડ માઇક્રોમીટરથી ચોક્કસ માપ લેવાની અને રીડિંગ સમજવાની પ્રેક્ટિસ.",
+        url: "https://yuvrajsinh87.github.io/micrometer-simulator/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "test",
+        badge: "ઓનલાઇન ટેસ્ટ ૨",
+        title: "Micrometer Reading Online Test",
+        description: "માઇક્રોમીટર રીડિંગની સમજ ચકાસવા માટે ટેસ્ટ (ગમે તેટલી વાર આપી શકાય).",
+        url: "https://yuvrajsinh87.github.io/Test-Micrometer/",
+        btnText: "ટેસ્ટ આપો →"
+      },
+      {
+        type: "sim",
+        badge: "સિમ્યુલેટર ૩",
+        title: "Vernier Caliper Simulation",
+        description: "વર્નિયર કેલિપરની કાર્યપ્રણાલી અને લીસ્ટ કાઉન્ટ મુજબ રીડિંગ સમજવાનું સિમ્યુલેશન.",
+        url: "https://yuvrajsinh87.github.io/Vernier-caliper-Simulation-by-Yuvrajsinh-Kosamia/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "test",
+        badge: "ઓનલાઇન ટેસ્ટ ૪",
+        title: "Vernier Caliper Online Test",
+        description: "વર્નિયર કેલિપર રીડિંગની પ્રેક્ટિસ અને ચકાસણી માટે ઓનલાઇન ટેસ્ટ.",
+        url: "https://yuvrajsinh87.github.io/Vernier-Caliper-Test-/",
+        btnText: "ટેસ્ટ આપો →"
+      },
+      {
+        type: "sim",
+        badge: "સિમ્યુલેટર ૫",
+        title: "Dial Gauge Simulator",
+        description: "ડાયલ ગેજની મૂવમેન્ટ અને રીડિંગ વાંચવાની સરળ પ્રેક્ટિસ માટે સિમ્યુલેટર.",
+        url: "https://yuvrajsinh87.github.io/Dial-Gauge-Simulator/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
+        badge: "સિમ્યુલેટર ૬",
+        title: "Basic Electricity Simulator",
+        description: "બેઝિક ઇલેક્ટ્રિસિટીના કન્સેપ્ટ અને સર્કિટની સમજ માટે ઇન્ટરેક્ટિવ સિમ્યુલેટર.",
+        url: "https://yuvrajsinh87.github.io/Basic-Electricity-Simulator-/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      }
+    ];
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const emptyBox = document.getElementById("emptyBox");
+
+    function renderCards(list) {
+      cardsGrid.innerHTML = "";
+
+      if (list.length === 0) {
+        emptyBox.style.display = "block";
+        return;
+      }
+
+      emptyBox.style.display = "none";
+
+      list.forEach((item) => {
+        const isTest = item.type === "test";
+        const article = document.createElement("article");
+        article.className = "sim-card";
+        article.innerHTML = `
+          <div class="card-top">
+            <span class="item-tag ${isTest ? "is-test" : ""}">${item.badge}</span>
+            <h2 class="sim-title">${item.title}</h2>
+            <p class="sim-desc">${item.description}</p>
+          </div>
+          <a
+            class="action-btn ${isTest ? "is-test-btn" : ""}"
+            href="${item.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ${item.btnText}
+          </a>
+        `;
+        cardsGrid.appendChild(article);
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtered = items.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q)
+      );
+      renderCards(filtered);
+    });
+
+    renderCards(items);
+  </script>
+</body>
+</html>
