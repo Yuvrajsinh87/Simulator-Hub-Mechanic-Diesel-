@@ -318,6 +318,15 @@
       background: linear-gradient(90deg, var(--teal-main), var(--teal-accent));
     }
 
+    .module-card.is-new-addition {
+      border-color: rgba(234, 88, 12, 0.34);
+      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.1);
+    }
+
+    .module-card.is-new-addition::before {
+      background: linear-gradient(90deg, #f59e0b, #ea580c, #ec4899);
+    }
+
     .module-card:active {
       transform: scale(0.99);
     }
@@ -333,8 +342,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .type-pill {
@@ -351,6 +369,25 @@
     .type-pill.is-test {
       background: var(--teal-soft);
       color: var(--teal-main);
+    }
+
+    /* Colorful New Addition Sticker */
+    .new-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #db2777 100%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+      transform: rotate(-2deg);
     }
 
     .icon-box {
@@ -574,11 +611,22 @@
       },
       {
         type: "sim",
+        isNew: true,
         icon: icons.engine,
         badge: "સિમ્યુલેટર ૭",
         title: "Four-Stroke Petrol Engine Simulator",
         description: "ફોર-સ્ટ્રોક પેટ્રોલ એન્જિનના ચારેય સ્ટ્રોક (સક્શન, કમ્પ્રેશન, પાવર અને એક્ઝોસ્ટ) ની કાર્યપ્રણાલી સરળતાથી સમજવા માટે સિમ્યુલેશન.",
         url: "https://yuvrajsinh87.github.io/Four-Stroke-Petrol-Engine-/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
+        isNew: true,
+        icon: icons.engine,
+        badge: "સિમ્યુલેટર ૮",
+        title: "Four-Stroke Diesel Engine Simulator",
+        description: "ફોર-સ્ટ્રોક ડીઝલ એન્જિનના ચારેય સ્ટ્રોક, ફ્યુઅલ ઇન્જેક્શન અને કમ્પ્રેશન ઇગ્નિશનની કાર્યપ્રણાલી સરળતાથી સમજવા માટે સિમ્યુલેશન.",
+        url: "https://yuvrajsinh87.github.io/Four-Stroke-Diesel-Engine-/",
         btnText: "સિમ્યુલેટર ખોલો →"
       }
     ];
@@ -599,12 +647,18 @@
 
       list.forEach((item) => {
         const isTest = item.type === "test";
+        const stickerHtml = item.isNew
+          ? `<span class="new-sticker">✦ NEW ADDITION</span>`
+          : "";
         const card = document.createElement("article");
-        card.className = `module-card ${isTest ? "is-test" : ""}`;
+        card.className = `module-card ${isTest ? "is-test" : ""} ${item.isNew ? "is-new-addition" : ""}`;
         card.innerHTML = `
           <div>
             <div class="card-header-row">
-              <span class="type-pill ${isTest ? "is-test" : ""}">${item.badge}</span>
+              <div class="badge-cluster">
+                <span class="type-pill ${isTest ? "is-test" : ""}">${item.badge}</span>
+                ${stickerHtml}
+              </div>
               <span class="icon-box ${isTest ? "is-test" : ""}" aria-hidden="true">${item.icon}</span>
             </div>
             <h2 class="module-title">${item.title}</h2>
@@ -629,7 +683,8 @@
         (m) =>
           m.title.toLowerCase().includes(q) ||
           m.description.toLowerCase().includes(q) ||
-          m.badge.toLowerCase().includes(q)
+          m.badge.toLowerCase().includes(q) ||
+          (m.isNew && "new addition".includes(q))
       );
       renderModules(filtered);
     });
