@@ -12,9 +12,7 @@
   />
   <style>
     :root {
-      /* Aesthetic Modern Palette: Warm Pearl + Deep Charcoal/Indigo + Copper Gold + Emerald Teal */
       --bg-base: #f4f1ea;
-      --bg-tint: #eae4d7;
       --card-bg: #ffffff;
       --text-primary: #18181b;
       --text-secondary: #52525b;
@@ -28,7 +26,6 @@
       --copper-soft: #fef3c7;
 
       --indigo-main: #253659;
-      --indigo-accent: #3b5998;
       --indigo-soft: #eef2ff;
 
       --teal-main: #0f766e;
@@ -62,17 +59,17 @@
     }
 
     body {
-      padding: 12px 12px 34px;
+      padding: 12px 12px 36px;
     }
 
     .app-container {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       overflow-x: hidden;
     }
 
-    /* Aesthetic Hero Section with Mechanical SVG Graphic */
+    /* Hero Banner */
     .hero-card {
       position: relative;
       background: linear-gradient(140deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 55%, var(--hero-bg-3) 100%);
@@ -96,7 +93,6 @@
       color: #fbbf24;
     }
 
-    /* Aesthetic Author Credit Box at Top */
     .author-banner {
       position: relative;
       z-index: 1;
@@ -224,13 +220,19 @@
       color: var(--copper-light);
     }
 
-    /* Search Bar */
+    /* App Console Controls: Search + Quick Section Switcher */
+    .console-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
     .search-bar {
       background: var(--card-bg);
       border: 1.5px solid var(--border-soft);
       border-radius: 16px;
       padding: 4px 14px;
-      margin-bottom: 16px;
       box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
@@ -258,26 +260,126 @@
       color: #71717a;
     }
 
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 5px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .tab-btn.active {
+      background: var(--indigo-main);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 54, 89, 0.22);
+    }
+
+    .tab-btn.active.is-test-tab {
+      background: var(--teal-main);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    /* Distinct Section Panels */
+    .section-panel {
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(24, 24, 27, 0.08);
+      border-radius: 22px;
+      padding: 16px 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-panel.is-test-panel {
+      background: rgba(204, 251, 241, 0.26);
+      border-color: rgba(15, 118, 110, 0.16);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid rgba(24, 24, 27, 0.07);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--indigo-main), #3b5998);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon.is-test {
+      background: linear-gradient(135deg, var(--teal-main), var(--teal-accent));
+    }
+
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
     /* Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 13px;
       width: 100%;
     }
 
     @media (min-width: 640px) {
       body {
-        padding: 20px 18px 38px;
+        padding: 20px 18px 40px;
       }
 
       .hero-card {
         padding: 24px 24px 26px;
       }
 
+      .section-panel {
+        padding: 20px 18px 22px;
+      }
+
       .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        gap: 15px;
       }
     }
 
@@ -287,17 +389,17 @@
       }
     }
 
-    /* Aesthetic Item Card */
+    /* Number-Free Symbol & Name Module Card */
     .module-card {
       position: relative;
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 18px 16px 16px;
+      border-radius: 19px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 15px;
       min-width: 0;
       box-shadow: var(--shadow-card);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -319,12 +421,12 @@
     }
 
     .module-card.is-new-addition {
-      border-color: rgba(234, 88, 12, 0.34);
-      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.1);
+      border-color: rgba(234, 88, 12, 0.36);
+      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.11);
     }
 
     .module-card.is-new-addition::before {
-      background: linear-gradient(90deg, #f59e0b, #ea580c, #ec4899);
+      background: linear-gradient(90deg, #f59e0b, #ea580c, #db2777);
     }
 
     .module-card:active {
@@ -333,7 +435,7 @@
 
     @media (hover: hover) {
       .module-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-3px);
         box-shadow: 0 14px 30px rgba(20, 24, 36, 0.11);
       }
     }
@@ -358,9 +460,11 @@
     .type-pill {
       display: inline-flex;
       align-items: center;
-      font-size: 0.75rem;
+      gap: 5px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--indigo-soft);
       color: var(--indigo-main);
@@ -371,19 +475,18 @@
       color: var(--teal-main);
     }
 
-    /* Colorful New Addition Sticker */
     .new-sticker {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.45px;
       text-transform: uppercase;
       color: #ffffff;
       background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #db2777 100%);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1.5px solid #fde68a;
       box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
@@ -391,9 +494,9 @@
     }
 
     .icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       background: var(--copper-soft);
       color: #b45309;
       display: flex;
@@ -409,7 +512,7 @@
 
     .module-title {
       font-family: "Plus Jakarta Sans", "Noto Sans Gujarati", sans-serif;
-      font-size: 1.07rem;
+      font-size: 1.06rem;
       font-weight: 800;
       line-height: 1.35;
       color: var(--text-primary);
@@ -418,7 +521,7 @@
     }
 
     .module-desc {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       line-height: 1.55;
       color: var(--text-secondary);
       overflow-wrap: anywhere;
@@ -430,13 +533,13 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      min-height: 46px;
-      padding: 11px 16px;
+      min-height: 45px;
+      padding: 10px 14px;
       border-radius: 13px;
       background: linear-gradient(135deg, #1e293b 0%, #253659 100%);
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 700;
       letter-spacing: 0.2px;
       box-shadow: 0 6px 14px rgba(37, 54, 89, 0.22);
@@ -462,14 +565,15 @@
       background: var(--card-bg);
       border: 1.5px dashed #cbd5e1;
       border-radius: 18px;
-      padding: 30px 16px;
+      padding: 28px 16px;
       text-align: center;
       color: var(--text-secondary);
       font-size: 0.95rem;
+      margin-bottom: 16px;
     }
 
     .footer-note {
-      margin-top: 22px;
+      margin-top: 8px;
       text-align: center;
       font-size: 0.82rem;
       color: var(--text-secondary);
@@ -480,12 +584,10 @@
 <body>
   <div class="app-container">
     <header class="hero-card">
-      <!-- Decorative Mechanical Gear SVG Graphic -->
       <svg class="hero-bg-graphic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
       </svg>
 
-      <!-- Aesthetic & Clear Author Credit -->
       <div class="author-banner">
         <div class="author-emblem" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -519,21 +621,65 @@
       </div>
     </header>
 
-    <div class="search-bar">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-      <input
-        type="search"
-        id="searchInput"
-        class="search-input"
-        placeholder="સિમ્યુલેટર અથવા ટેસ્ટ શોધો..."
-        aria-label="સિમ્યુલેટર અથવા ટેસ્ટ શોધો"
-      />
+    <div class="console-bar">
+      <div class="search-bar">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="સિમ્યુલેટર અથવા ટેસ્ટ શોધો..."
+          aria-label="સિમ્યુલેટર અથવા ટેસ્ટ શોધો"
+        />
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="વિભાગ પસંદ કરો">
+        <button type="button" class="tab-btn active" data-filter="all">બધું (All)</button>
+        <button type="button" class="tab-btn" data-filter="sim">સિમ્યુલેટર્સ</button>
+        <button type="button" class="tab-btn is-test-tab" data-filter="test">ઓનલાઇન ટેસ્ટ</button>
+      </div>
     </div>
 
-    <main id="cardsGrid" class="cards-grid"></main>
+    <!-- Section 1: Simulators -->
+    <section id="simSection" class="section-panel">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <div>
+            <h2 class="section-heading">સિમ્યુલેટર્સ (Simulators)</h2>
+            <p class="section-sub">નવા ઉમેરાયેલા સિમ્યુલેટર્સ સૌથી ઉપર દર્શાવેલ છે</p>
+          </div>
+        </div>
+      </div>
+      <div id="simGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- Section 2: Online Tests -->
+    <section id="testSection" class="section-panel is-test-panel">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-icon is-test" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </span>
+          <div>
+            <h2 class="section-heading">ઓનલાઇન ટેસ્ટ (Online Tests)</h2>
+            <p class="section-sub">પ્રેક્ટિસ અને સ્વ-મૂલ્યાંકન માટે</p>
+          </div>
+        </div>
+      </div>
+      <div id="testGrid" class="cards-grid"></div>
+    </section>
 
     <div id="emptyState" class="empty-state">
       તમારી શોધ મુજબ કોઈ સિમ્યુલેટર કે ટેસ્ટ મળ્યો નથી.
@@ -546,19 +692,84 @@
 
   <script>
     const icons = {
-      micrometer: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M7 8v8"/><path d="M17 8v8"/><circle cx="12" cy="12" r="3"/></svg>`,
-      caliper: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M7 12v6"/><path d="M13 12v6"/><path d="M11 8V5"/></svg>`,
-      gauge: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1"/></svg>`,
-      bolt: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-      engine: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="11" rx="2"/><path d="M9 7V4h6v3"/><path d="M3 11h3"/><path d="M18 11h3"/><path d="M10 12h4"/><path d="M12 12v3"/></svg>`,
-      test: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`
+      compare: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/><path d="M3 8V3h5"/><path d="M21 16v5h-5"/></svg>`,
+      diesel: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="14" height="12" rx="2"/><path d="M9 6V3h6v3"/><path d="M12 10v4"/><path d="M9 12h6"/></svg>`,
+      petrol: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="11" rx="2"/><path d="M9 7V4h6v3"/><path d="M3 11h3"/><path d="M18 11h3"/><path d="M12 10l-1.5 3h3L12 16"/></svg>`,
+      bolt: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      gauge: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1"/></svg>`,
+      caliper: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M7 12v6"/><path d="M13 12v6"/><path d="M11 8V5"/></svg>`,
+      micrometer: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M7 8v8"/><path d="M17 8v8"/><circle cx="12" cy="12" r="3"/></svg>`,
+      test: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`
     };
 
+    const pillSymbols = {
+      sim: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+      test: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+    };
+
+    /* Newest items stay at the top of each section */
     const modules = [
       {
         type: "sim",
+        isNew: true,
+        icon: icons.compare,
+        label: "Simulator",
+        title: "Difference between Petrol (SI) and Diesel (CI) Engine",
+        description: "૪-સ્ટ્રોક પેટ્રોલ (SI) અને ડીઝલ (CI) એન્જિન વચ્ચેનો મુખ્ય તફાવત (ઇગ્નિશન, ફ્યુઅલ, કમ્પ્રેશન રેશિયો અને કાર્યપ્રણાલી) સરળતાથી સમજવા માટે.",
+        url: "https://yuvrajsinh87.github.io/Difference-between-Petrol-and-Diesel-Engine/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
+        isNew: true,
+        icon: icons.diesel,
+        label: "Simulator",
+        title: "Four-Stroke Diesel Engine Simulator",
+        description: "ફોર-સ્ટ્રોક ડીઝલ એન્જિનના ચારેય સ્ટ્રોક, ફ્યુઅલ ઇન્જેક્શન અને કમ્પ્રેશન ઇગ્નિશનની કાર્યપ્રણાલી સરળતાથી સમજવા માટે સિમ્યુલેશન.",
+        url: "https://yuvrajsinh87.github.io/Four-Stroke-Diesel-Engine-/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
+        isNew: true,
+        icon: icons.petrol,
+        label: "Simulator",
+        title: "Four-Stroke Petrol Engine Simulator",
+        description: "ફોર-સ્ટ્રોક પેટ્રોલ એન્જિનના ચારેય સ્ટ્રોક (સક્શન, કમ્પ્રેશન, પાવર અને એક્ઝોસ્ટ) ની કાર્યપ્રણાલી સરળતાથી સમજવા માટે સિમ્યુલેશન.",
+        url: "https://yuvrajsinh87.github.io/Four-Stroke-Petrol-Engine-/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
+        icon: icons.bolt,
+        label: "Simulator",
+        title: "Basic Electricity Simulator",
+        description: "બેઝિક ઇલેક્ટ્રિસિટીના કન્સેપ્ટ અને સર્કિટની સમજ માટે ઇન્ટરેક્ટિવ સિમ્યુલેટર.",
+        url: "https://yuvrajsinh87.github.io/Basic-Electricity-Simulator-/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
+        icon: icons.gauge,
+        label: "Simulator",
+        title: "Dial Gauge Simulator",
+        description: "ડાયલ ગેજની મૂવમેન્ટ અને રીડિંગ વાંચવાની સરળ પ્રેક્ટિસ માટે સિમ્યુલેટર.",
+        url: "https://yuvrajsinh87.github.io/Dial-Gauge-Simulator/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
+        icon: icons.caliper,
+        label: "Simulator",
+        title: "Vernier Caliper Simulation",
+        description: "વર્નિયર કેલિપરની કાર્યપ્રણાલી અને લીસ્ટ કાઉન્ટ મુજબ રીડિંગ સમજવાનું સિમ્યુલેશન.",
+        url: "https://yuvrajsinh87.github.io/Vernier-caliper-Simulation-by-Yuvrajsinh-Kosamia/",
+        btnText: "સિમ્યુલેટર ખોલો →"
+      },
+      {
+        type: "sim",
         icon: icons.micrometer,
-        badge: "સિમ્યુલેટર ૧",
+        label: "Simulator",
         title: "Outside Micrometer Simulator",
         description: "આઉટસાઇડ માઇક્રોમીટરથી ચોક્કસ માપ લેવાની અને રીડિંગ સમજવાની પ્રેક્ટિસ.",
         url: "https://yuvrajsinh87.github.io/micrometer-simulator/",
@@ -567,129 +778,106 @@
       {
         type: "test",
         icon: icons.test,
-        badge: "ઓનલાઇન ટેસ્ટ ૨",
-        title: "Micrometer Reading Online Test",
-        description: "માઇક્રોમીટર રીડિંગની સમજ ચકાસવા માટે ટેસ્ટ (ગમે તેટલી વાર આપી શકાય).",
-        url: "https://yuvrajsinh87.github.io/Test-Micrometer/",
-        btnText: "ટેસ્ટ આપો →"
-      },
-      {
-        type: "sim",
-        icon: icons.caliper,
-        badge: "સિમ્યુલેટર ૩",
-        title: "Vernier Caliper Simulation",
-        description: "વર્નિયર કેલિપરની કાર્યપ્રણાલી અને લીસ્ટ કાઉન્ટ મુજબ રીડિંગ સમજવાનું સિમ્યુલેશન.",
-        url: "https://yuvrajsinh87.github.io/Vernier-caliper-Simulation-by-Yuvrajsinh-Kosamia/",
-        btnText: "સિમ્યુલેટર ખોલો →"
-      },
-      {
-        type: "test",
-        icon: icons.test,
-        badge: "ઓનલાઇન ટેસ્ટ ૪",
+        label: "Online Test",
         title: "Vernier Caliper Online Test",
         description: "વર્નિયર કેલિપર રીડિંગની પ્રેક્ટિસ અને ચકાસણી માટે ઓનલાઇન ટેસ્ટ.",
         url: "https://yuvrajsinh87.github.io/Vernier-Caliper-Test-/",
         btnText: "ટેસ્ટ આપો →"
       },
       {
-        type: "sim",
-        icon: icons.gauge,
-        badge: "સિમ્યુલેટર ૫",
-        title: "Dial Gauge Simulator",
-        description: "ડાયલ ગેજની મૂવમેન્ટ અને રીડિંગ વાંચવાની સરળ પ્રેક્ટિસ માટે સિમ્યુલેટર.",
-        url: "https://yuvrajsinh87.github.io/Dial-Gauge-Simulator/",
-        btnText: "સિમ્યુલેટર ખોલો →"
-      },
-      {
-        type: "sim",
-        icon: icons.bolt,
-        badge: "સિમ્યુલેટર ૬",
-        title: "Basic Electricity Simulator",
-        description: "બેઝિક ઇલેક્ટ્રિસિટીના કન્સેપ્ટ અને સર્કિટની સમજ માટે ઇન્ટરેક્ટિવ સિમ્યુલેટર.",
-        url: "https://yuvrajsinh87.github.io/Basic-Electricity-Simulator-/",
-        btnText: "સિમ્યુલેટર ખોલો →"
-      },
-      {
-        type: "sim",
-        isNew: true,
-        icon: icons.engine,
-        badge: "સિમ્યુલેટર ૭",
-        title: "Four-Stroke Petrol Engine Simulator",
-        description: "ફોર-સ્ટ્રોક પેટ્રોલ એન્જિનના ચારેય સ્ટ્રોક (સક્શન, કમ્પ્રેશન, પાવર અને એક્ઝોસ્ટ) ની કાર્યપ્રણાલી સરળતાથી સમજવા માટે સિમ્યુલેશન.",
-        url: "https://yuvrajsinh87.github.io/Four-Stroke-Petrol-Engine-/",
-        btnText: "સિમ્યુલેટર ખોલો →"
-      },
-      {
-        type: "sim",
-        isNew: true,
-        icon: icons.engine,
-        badge: "સિમ્યુલેટર ૮",
-        title: "Four-Stroke Diesel Engine Simulator",
-        description: "ફોર-સ્ટ્રોક ડીઝલ એન્જિનના ચારેય સ્ટ્રોક, ફ્યુઅલ ઇન્જેક્શન અને કમ્પ્રેશન ઇગ્નિશનની કાર્યપ્રણાલી સરળતાથી સમજવા માટે સિમ્યુલેશન.",
-        url: "https://yuvrajsinh87.github.io/Four-Stroke-Diesel-Engine-/",
-        btnText: "સિમ્યુલેટર ખોલો →"
+        type: "test",
+        icon: icons.test,
+        label: "Online Test",
+        title: "Micrometer Reading Online Test",
+        description: "માઇક્રોમીટર રીડિંગની સમજ ચકાસવા માટે ટેસ્ટ (ગમે તેટલી વાર આપી શકાય).",
+        url: "https://yuvrajsinh87.github.io/Test-Micrometer/",
+        btnText: "ટેસ્ટ આપો →"
       }
     ];
 
-    const cardsGrid = document.getElementById("cardsGrid");
+    const simSection = document.getElementById("simSection");
+    const testSection = document.getElementById("testSection");
+    const simGrid = document.getElementById("simGrid");
+    const testGrid = document.getElementById("testGrid");
     const searchInput = document.getElementById("searchInput");
     const emptyState = document.getElementById("emptyState");
+    const tabBtns = document.querySelectorAll(".tab-btn");
 
-    function renderModules(list) {
-      cardsGrid.innerHTML = "";
+    let activeFilter = "all";
 
-      if (list.length === 0) {
-        emptyState.style.display = "block";
-        return;
-      }
+    function createCard(item) {
+      const isTest = item.type === "test";
+      const stickerHtml = item.isNew
+        ? `<span class="new-sticker">✦ NEW ADDITION</span>`
+        : "";
+      const pillSymbol = isTest ? pillSymbols.test : pillSymbols.sim;
 
-      emptyState.style.display = "none";
-
-      list.forEach((item) => {
-        const isTest = item.type === "test";
-        const stickerHtml = item.isNew
-          ? `<span class="new-sticker">✦ NEW ADDITION</span>`
-          : "";
-        const card = document.createElement("article");
-        card.className = `module-card ${isTest ? "is-test" : ""} ${item.isNew ? "is-new-addition" : ""}`;
-        card.innerHTML = `
-          <div>
-            <div class="card-header-row">
-              <div class="badge-cluster">
-                <span class="type-pill ${isTest ? "is-test" : ""}">${item.badge}</span>
-                ${stickerHtml}
-              </div>
-              <span class="icon-box ${isTest ? "is-test" : ""}" aria-hidden="true">${item.icon}</span>
+      const card = document.createElement("article");
+      card.className = `module-card ${isTest ? "is-test" : ""} ${item.isNew ? "is-new-addition" : ""}`;
+      card.innerHTML = `
+        <div>
+          <div class="card-header-row">
+            <div class="badge-cluster">
+              <span class="type-pill ${isTest ? "is-test" : ""}">${pillSymbol}${item.label}</span>
+              ${stickerHtml}
             </div>
-            <h2 class="module-title">${item.title}</h2>
-            <p class="module-desc">${item.description}</p>
+            <span class="icon-box ${isTest ? "is-test" : ""}" aria-hidden="true">${item.icon}</span>
           </div>
-          <a
-            class="launch-btn ${isTest ? "is-test" : ""}"
-            href="${item.url}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ${item.btnText}
-          </a>
-        `;
-        cardsGrid.appendChild(card);
-      });
+          <h3 class="module-title">${item.title}</h3>
+          <p class="module-desc">${item.description}</p>
+        </div>
+        <a
+          class="launch-btn ${isTest ? "is-test" : ""}"
+          href="${item.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ${item.btnText}
+        </a>
+      `;
+      return card;
     }
 
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      const filtered = modules.filter(
-        (m) =>
+    function renderHub() {
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = modules.filter((m) => {
+        const matchesTab = activeFilter === "all" || m.type === activeFilter;
+        const matchesQuery =
+          !q ||
           m.title.toLowerCase().includes(q) ||
           m.description.toLowerCase().includes(q) ||
-          m.badge.toLowerCase().includes(q) ||
-          (m.isNew && "new addition".includes(q))
-      );
-      renderModules(filtered);
+          m.label.toLowerCase().includes(q) ||
+          (m.isNew && "new addition".includes(q));
+        return matchesTab && matchesQuery;
+      });
+
+      const sims = filtered.filter((m) => m.type === "sim");
+      const tests = filtered.filter((m) => m.type === "test");
+
+      simGrid.innerHTML = "";
+      testGrid.innerHTML = "";
+
+      sims.forEach((item) => simGrid.appendChild(createCard(item)));
+      tests.forEach((item) => testGrid.appendChild(createCard(item)));
+
+      simSection.style.display = sims.length > 0 ? "block" : "none";
+      testSection.style.display = tests.length > 0 ? "block" : "none";
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderHub();
+      });
     });
 
-    renderModules(modules);
+    searchInput.addEventListener("input", renderHub);
+
+    renderHub();
   </script>
 </body>
 </html>
